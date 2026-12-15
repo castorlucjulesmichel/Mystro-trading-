@@ -1,44 +1,80 @@
 <!doctype html>
 <html lang="ht">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071b35">
-<title>MYSTRO TRADING</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35"><title>MYSTRO TRADING — Admin</title>
 <style>
-:root{--navy:#071b35;--navy2:#102d50;--green:#18b879;--gold:#e6bd55;--muted:#9eb0c5;--bg:#f3f6fa}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#14243a}
-header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:22px max(18px,calc((100% - 1100px)/2));}
-.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);display:grid;place-items:center;font-weight:900;color:#06243a;font-size:19px}
-h1{font-size:20px;margin:0;letter-spacing:1.5px}header p{margin:5px 0 0;color:#c3d0df;font-size:13px}
-main{max-width:1100px;margin:24px auto;padding:0 16px}.notice{background:#fff8e7;border:1px solid #f0d99c;color:#755719;padding:13px 15px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:18px}
-.hero{background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 26px #122b4810}.hero h2{margin:0 0 8px;font-size:22px}.hero p{margin:0;color:#62748a;line-height:1.55}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 5px 18px #122b480c}.label{font-size:12px;color:#75869a}.value{font-size:22px;font-weight:800;margin-top:8px;color:var(--navy)}
-.section{background:#fff;border-radius:16px;padding:20px;margin-top:16px;box-shadow:0 5px 18px #122b480c}.section h3{margin:0 0 14px;font-size:17px}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mode{border:1px solid #dce4ed;border-radius:13px;padding:16px}.mode h4{margin:0 0 8px;color:var(--navy)}.mode p{margin:0;color:#62748a;font-size:13px;line-height:1.5}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.step{background:#f0f5f9;border-radius:10px;padding:11px 8px;text-align:center}.step b{display:block;color:var(--navy);font-size:13px}.step small{color:#718399;font-size:11px}
-footer{text-align:center;color:#8090a3;font-size:12px;padding:28px 12px}
-@media(max-width:650px){.cards{grid-template-columns:1fr}.modes{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}main{margin:16px auto}.hero{padding:18px}}
-</style>
-</head>
+:root{--navy:#071b35;--navy2:#12345a;--green:#18b879;--gold:#e6bd55;--bg:#f2f5f9;--ink:#17283d;--muted:#687b91;--line:#dce4ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:white;padding:20px max(16px,calc((100% - 1120px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);display:grid;place-items:center;color:#05243a;font-weight:900}
+h1{font-size:19px;margin:0;letter-spacing:1px}header p{margin:5px 0 0;color:#c7d5e5;font-size:12px}
+main{max-width:1120px;margin:22px auto;padding:0 15px}.warning{background:#fff4df;border:1px solid #efd49a;color:#725314;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.hero,.panel,.stat{background:white;border-radius:15px;padding:18px;box-shadow:0 5px 18px #142b4610}.hero h2{margin:0 0 6px;font-size:21px}.muted{color:var(--muted);line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}.stat small{color:var(--muted)}.stat strong{display:block;margin-top:7px;font-size:22px;color:var(--navy)}
+.panel{margin-top:14px}.panel h3{margin:0 0 14px;font-size:17px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white;color:var(--ink)}
+.field{margin-bottom:12px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#052b20}.secondary{background:#eaf0f6;color:var(--navy)}.danger{background:#fff0ed;color:#a33124}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:10px}.result{background:#f4f7fa;border:1px solid var(--line);border-radius:10px;padding:12px}.result b{display:block;font-size:18px;margin-top:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px;font-size:13px}th{color:var(--muted);font-weight:700}
+.status{font-size:12px;color:#76560d;background:#fff4df;border-radius:20px;padding:5px 9px}
+footer{text-align:center;padding:24px;color:#8291a3;font-size:12px}
+@media(max-width:650px){.stats,.grid{grid-template-columns:1fr}.four{grid-template-columns:repeat(2,1fr)}main{margin:14px auto}.hero,.panel{padding:15px}}
+</style></head>
 <body>
-<header><div class="brand"><div class="logo">MT</div><div><h1>MYSTRO TRADING</h1><p>Platfòm trading — Web ak Android</p></div></div></header>
+<header><div class="brand"><div class="logo">MT</div><div><h1>MYSTRO TRADING</h1><p>ESPACE ADMINISTRATEUR</p></div></div></header>
 <main>
-<div class="notice"><strong>Vèsyon preparasyon:</strong> Paj sa a se baz vizyèl aplikasyon an. Li poko konekte ak yon sèvè, kont itilizatè, ni sistèm peman. Pa voye lajan sou paj sa a.</div>
-<section class="hero"><h2>Byenveni sou MYSTRO TRADING</h2><p>Yon espas pou suiv sesyon trading, rezilta ak aktivite kont ou. Tout balans ak tranzaksyon dwe valide sou sèvè a pou pwoteje itilizatè yo.</p></section>
-<div class="cards">
-<div class="card"><div class="label">BALANS DISPONIB</div><div class="value">— HTG</div></div>
-<div class="card"><div class="label">SESYON JODI A</div><div class="value">—</div></div>
-<div class="card"><div class="label">ETA KONT</div><div class="value">An preparasyon</div></div>
+<div class="warning"><b>Enpòtan — pwototip admin.</b> Paj sa a poko konekte ak Firebase, pa gen koneksyon admin verifye, ni operasyon finansye aktif. Pa itilize li pou resevwa lajan oswa lanse trade reyèl. Anvan piblikasyon, aksè admin dwe pwoteje ak otantifikasyon ak règ sèvè.</div>
+<section class="hero"><h2>Kontwòl jounen trading lan</h2><div class="muted">Yon sèl sistèm. Chak trade gen 10 etap. Administratè a prepare kalandriye a ak distribisyon rezilta yo davans; rezilta yon trade ki kòmanse pa dwe chanje.</div></section>
+<div class="stats"><div class="stat"><small>KANTITE TRADE JODI A</small><strong id="totalTrades">100</strong></div><div class="stat"><small>ETAP PA TRADE</small><strong>10</strong></div><div class="stat"><small>ETA PWOGRAMASYON</small><strong id="scheduleStatus">An preparasyon</strong></div></div>
+<section class="panel"><h3>1. Pwograme jounen an</h3><div class="grid">
+<div class="field"><label for="day">Dat</label><input id="day" type="date"></div>
+<div class="field"><label for="count">Kantite trade nan jounen an</label><input id="count" type="number" min="1" max="500" value="100"></div>
+<div class="field"><label for="start">Premye lè trade</label><input id="start" type="time" value="08:00"></div>
+<div class="field"><label for="interval">Entèval ant trade (minit)</label><input id="interval" type="number" min="1" value="10"></div>
+</div></section>
+<section class="panel"><h3>2. Distribisyon rezilta final yo</h3><p class="muted">Chak trade fini apre 10 etap. Antre kantite trade ki pral gen chak rezilta. Total kat kantite yo dwe egal kantite trade jounen an.</p>
+<div class="four">
+<div class="field"><label for="r0">0 HTG</label><input id="r0" type="number" min="0" value="0"></div>
+<div class="field"><label for="r125">125 HTG</label><input id="r125" type="number" min="0" value="30"></div>
+<div class="field"><label for="r100">100 HTG</label><input id="r100" type="number" min="0" value="20"></div>
+<div class="field"><label for="r50">50 HTG</label><input id="r50" type="number" min="0" value="50"></div>
 </div>
-<section class="section"><h3>Mòd trading yo</h3><div class="modes">
-<div class="mode"><h4>Mòd 1 — 10 etap</h4><p>Yon sesyon gen 10 etap youn apre lòt. Premye etap la baze sou 100 HTG. Règ rezilta ak montan yo dwe parèt klè anvan aktivasyon.</p></div>
-<div class="mode"><h4>Mòd 2 — 100 tranzaksyon</h4><p>Modèl la prevwa 100 patisipasyon 100 HTG. Distribisyon rezilta, retou brit, pwofi nèt ak risk yo dwe eksplike san okenn rezilta kache.</p></div>
-</div></section>
-<section class="section"><h3>Pwogresyon sesyon an</h3><div class="steps">
-<div class="step"><b>Etap 01</b><small>Ap tann</small></div><div class="step"><b>Etap 02</b><small>Ap tann</small></div><div class="step"><b>Etap 03</b><small>Ap tann</small></div><div class="step"><b>Etap 04</b><small>Ap tann</small></div><div class="step"><b>Etap 05</b><small>Ap tann</small></div><div class="step"><b>Etap 06</b><small>Ap tann</small></div><div class="step"><b>Etap 07</b><small>Ap tann</small></div><div class="step"><b>Etap 08</b><small>Ap tann</small></div><div class="step"><b>Etap 09</b><small>Ap tann</small></div><div class="step"><b>Etap 10</b><small>Ap tann</small></div>
-</div></section>
-<section class="section"><h3>Peman</h3><p style="color:#62748a;line-height:1.55;margin:0">MonCash ak NatCash ap disponib kòm metòd peman manyèl. Itilizatè a ap soumèt referans tranzaksyon li; administratè a ap verifye epi apwouve anvan nenpòt balans chanje. Enfòmasyon kont yo poko konfigire.</p></section>
-</main>
-<footer>© MYSTRO TRADING — Sekirite, transparans ak verifikasyon.</footer>
-</body></html>
+<div class="four">
+<div class="result"><small>Total rezilta</small><b id="sum">100</b></div>
+<div class="result"><small>Total trade</small><b id="expected">100</b></div>
+<div class="result"><small>Montan total si 100 HTG/trade</small><b id="stake">10,000 HTG</b></div>
+<div class="result"><small>Total retou brit</small><b id="gross">8,250 HTG</b></div>
+</div>
+<p id="validation" class="muted">Distribisyon an koresponn ak 100 trade.</p>
+<div class="actions"><button class="btn secondary" id="recalc">Verifye kalkil</button><button class="btn primary" id="save">Anrejistre pwogramasyon lokalman</button><button class="btn secondary" id="export">Ekspòte rezime CSV</button></div>
+</section>
+<section class="panel"><h3>3. Tablo trade jounen an</h3><p class="muted">Rezilta yo parèt kòm plan davans nan pwototip sa a. Yon aplikasyon reyèl dwe pibliye règ ak distribisyon ki aplikab yo klèman; li pa dwe kache oswa chanje rezilta apre yon trade kòmanse.</p><div class="tablewrap"><table><thead><tr><th>#</th><th>Lè pwograme</th><th>Etap</th><th>Rezilta planifye</th><th>Estati</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><footer>© MYSTRO TRADING — Zòn administratè</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['r0','r125','r100','r50'];
+function values(){return fields.map(id=>Math.max(0,Number($(id).value)||0))}
+function fmt(n){return n.toLocaleString('fr-FR')+' HTG'}
+function calc(){
+ const count=Math.max(1,Number($('count').value)||1), v=values(), sum=v.reduce((a,b)=>a+b,0);
+ const gross=v[1]*125+v[2]*100+v[3]*50, stake=count*100;
+ $('totalTrades').textContent=count;$('sum').textContent=sum;$('expected').textContent=count;
+ $('stake').textContent=fmt(stake);$('gross').textContent=fmt(gross);
+ const ok=sum===count; $('validation').textContent=ok?'Distribisyon an egal kantite trade.':'Erè: kantite rezilta yo dwe egal kantite trade.';
+ $('validation').style.color=ok?'#16734d':'#b33125';return {count,v,sum,gross,stake,ok};
+}
+function makeRows(){
+ const d=calc(), labels=['0 HTG','125 HTG','100 HTG','50 HTG'], seq=[];
+ d.v.forEach((n,i)=>{for(let j=0;j<n;j++)seq.push(labels[i])});
+ const start=$('start').value||'08:00', [hh,mm]=start.split(':').map(Number), step=Math.max(1,Number($('interval').value)||10);
+ const tbody=$('rows');tbody.innerHTML='';
+ seq.forEach((result,i)=>{const mins=hh*60+mm+i*step, time=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0');
+ const tr=document.createElement('tr');[i+1,time,'10 etap',result,'Pa lanse'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td)});tbody.appendChild(tr)});
+ $('scheduleStatus').textContent=d.ok?'Pare pou verifye':'Distribisyon pa valab';
+}
+fields.concat(['count','start','interval']).forEach(id=>$(id).addEventListener('input',makeRows));
+$('recalc').addEventListener('click',makeRows);
+$('save').addEventListener('click',()=>{const d=calc();if(!d.ok){alert('Total rezilta yo dwe egal kantite trade.');return}localStorage.setItem('mystroAdminDraft',JSON.stringify({date:$('day').value,count:d.count,start:$('start').value,interval:$('interval').value,distribution:d.v}));alert('Bouyon anrejistre sou aparèy sa a sèlman. Li poko sove sou yon sèvè.');});
+$('export').addEventListener('click',()=>{const d=calc();if(!d.ok){alert('Korije distribisyon an anvan ekspòtasyon.');return}const rows=[['Nimewo','Dat','Lè','Etap','Rezilta'],...Array.from({length:d.count},(_,i)=>[i+1,$('day').value,'',$('start').value,'10',''])];const seq=[];d.v.forEach((n,i)=>{for(let j=0;j<n;j++)seq.push(['0 HTG','125 HTG','100 HTG','50 HTG'][i])});const csv='Nimewo,Dat,Lè,Etap,Rezilta\n'+seq.map((r,i)=>[i+1,$('day').value,'',$('start').value,'10',r].join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='mystro-trading-plan.csv';a.click();URL.revokeObjectURL(a.href)});
+makeRows();
+</script></body></html>
