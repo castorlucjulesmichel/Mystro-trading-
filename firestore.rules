@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny: no client can read or write financial records.
+    // Add narrowly scoped rules only after Auth and server-side validation exist.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
